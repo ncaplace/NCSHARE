@@ -1,536 +1,368 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NC SHARE | Galerie Art & Design</title>
-    <style>
-        /* --- STYLE GLOBAL & INSPIRATION PINTEREST --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: '-apple-system', BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-        }
-    
-        body {
-            background-color: #f9f9f9;
-            color: #111;
-            padding-bottom: 60px;
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            background-color: rgba(255, 255, 255, 0.95);
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eaeaea;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            cursor: pointer;
-        }
-
-        .logo span {
-            color: #000000;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        nav a, .dropdown-toggle {
-            text-decoration: none;
-            color: #111;
-            font-weight: 600;
-            padding: 10px 16px;
-            border-radius: 24px;
-            transition: background 0.2s;
-            cursor: pointer;
-        }
-
-        nav a:hover, .dropdown-toggle:hover {
-            background-color: #f0f0f0;
-        }
-
-        /* --- STYLES MENU DÉROULANT (DROPDOWN) --- */
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: white;
-            min-width: 200px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-            border-radius: 16px;
-            padding: 10px 0;
-            margin-top: 5px;
-            z-index: 1000;
-            border: 1px solid #eaeaea;
-        }
-
-        .dropdown-menu a {
-            display: block;
-            color: #111;
-            padding: 12px 20px;
-            font-weight: 500;
-            border-radius: 0;
-            text-align: left;
-            font-size: 14px;
-        }
-
-        .dropdown-menu a:hover {
-            background-color: #f5f5f5;
-        }
-
-        /* Affichage au survol (souris / iPad) */
-        .dropdown:hover .dropdown-menu {
-            display: block;
-        }
-
-        .cta-contact {
-            background-color: #111;
-            color: white;
-        }
-        .cta-contact:hover {
-            background-color: #222;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        /* --- PAGE ACCUEIL : GRILLE D'ARTISTES STYLE PINTEREST --- */
-        .intro {
-            text-align: center;
-            margin-bottom: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .intro h1 {
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .intro p {
-            color: #5f5f5f;
-            font-size: 16px;
-            line-height: 1.5;
-        }
-
-        /* Utilisation d'un affichage en colonnes Pinterest (Masonry) */
-        .grid {
-            columns: 3 280px;
-            column-gap: 24px;
-            width: 100%;
-        }
-
-        .card {
-            background-color: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            margin-bottom: 24px;
-            display: inline-block;
-            width: 100%; /* Évite les bugs d'affichage en colonnes */
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
-        }
-
-        /* Rendu fluide de l'image (Pinterest) */
-        .card-img-pinterest {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
-
-        /* Stabiliser le survol sur iPad */
-        img {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            transform: translateZ(0);
-            -webkit-transform: translateZ(0);
-        }
-
-        .card-content {
-            padding: 20px;
-        }
-
-        .card-content h3 {
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-
-        .card-content p {
-            color: #5f5f5f;
-            font-size: 14px;
-            line-height: 1.4;
-        }
-
-        .card-tag {
-            display: inline-block;
-            background-color: #f0f0f0;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-top: 12px;
-        }
-
-        /* --- PAGES COMPLÉMENTAIRES --- */
-        .page-section {
-            display: none;
-        }
-
-        .btn-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: none;
-            border: none;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 30px;
-            padding: 10px 0;
-        }
-
-        .btn-back:hover {
-            color: #e60023;
-        }
-
-        /* Layout Page Artiste */
-        .artiste-profile {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        @media (max-width: 768px) {
-            .artiste-profile {
-                grid-template-columns: 1fr;
+    <title>GRATITUDE — Bottines en daim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#121212',
+                            cream: '#F9F8F6',
+                            stone: '#EAE7E2',
+                            violet: '#6E1E56',
+                            kaki: '#7A7359',
+                            marron: '#5A1D21',
+                            noir: '#181818',
+                        }
+                    }
+                }
             }
         }
-
-        .artiste-info h2 {
-            font-size: 32px;
-            margin-bottom: 16px;
-        }
-
-        .artiste-info p {
-            color: #5f5f5f;
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .artiste-main-img {
-            width: 100%;
-            height: auto;
-            max-height: 75vh;
-            object-fit: contain;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-        }
-
-        /* --- STYLE PAGE NEWSLETTER --- */
-        .newsletter-box {
-            max-width: 500px;
-            margin: 60px auto;
-            background: white;
-            padding: 40px;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-
-        .newsletter-box h2 {
-            font-size: 28px;
-            margin-bottom: 12px;
-        }
-
-        .newsletter-box p {
-            color: #5f5f5f;
-            margin-bottom: 24px;
-            line-height: 1.5;
-        }
-
-        .newsletter-form input[type="email"] {
-            width: 100%;
-            padding: 16px;
-            border: 2px solid #eaeaea;
-            border-radius: 12px;
-            font-size: 16px;
-            margin-bottom: 16px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .newsletter-form input[type="email"]:focus {
-            border-color: #111;
-        }
-
-        .newsletter-form button {
-            width: 100%;
-            background-color: #000000;
-            color: white;
-            border: none;
-            padding: 16px;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .newsletter-form button:hover {
-            background-color: #b6001c;
-        }
-    </style>
+    </script>
 </head>
-<body>
+<body class="bg-brand-cream text-brand-dark antialiased selection:bg-brand-dark selection:text-white">
 
-    <!-- BARRE DE NAVIGATION -->
-    <header>
-        <div class="logo" onclick="filtrerParCategorie('')">NC.</div>
-        <nav>
-            <a onclick="filtrerParCategorie('')">HOME.</a>
+    <!-- Navigation -->
+    <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-brand-stone">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-serif text-2xl tracking-tight font-semibold">GRATITUDE<span class="font-light italic">.</span></a>
             
-            <!-- MENU DÉROULANT DES CATÉGORIES -->
-            <div class="dropdown">
-                <span class="dropdown-toggle">CATEGORIES.</span>
-                <div class="dropdown-menu" id="menu-categories">
-                    <!-- Les catégories issues de l'admin seront injectées ici automatiquement -->
-                </div>
-            </div>
+            <nav class="hidden md:flex items-center space-x-10 text-sm tracking-wide uppercase font-medium text-neutral-600">
+                <a href="#collection" class="hover:text-brand-dark transition-colors">Collection</a>
+                <a href="#livraison" class="hover:text-brand-dark transition-colors">Livraison</a>
+            </nav>
 
-            <a class="cta-contact">CONTACT.</a>
-            <a onclick="navigateTo('newsletter')">NEWSLETTER.</a>
-        </nav>
+            <button onclick="toggleCart()" class="relative flex items-center space-x-2 text-sm uppercase tracking-wider font-medium hover:opacity-70 transition-opacity">
+                <span>Panier</span>
+                <span id="cart-count" class="bg-brand-dark text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
     </header>
 
-    <div class="container">
-        
-        <!-- ================= PAGE D'ACCUEIL ================= -->
-        <div id="page-home" class="page-section" style="display: block;">
-            <div class="intro">
-                <h1 id="intro-titre">DISCOVER.</h1>
-                <p id="intro-texte"></p>
-            </div>
-
-            <!-- Grille d'affichage unique (Pinterest Masonry) qui se charge dynamiquement -->
-            <div class="grid" id="liste-artistes">
-                <!-- C'est ici que le script va venir injecter exclusivement tes artistes d'admin ! -->
-            </div>
-        </div>
-
-        <!-- ================= PAGE ARTISTE DYNAMIQUE ================= -->
-        <div id="page-artiste" class="page-section">
-            <button class="btn-back" onclick="navigateTo('home')">← Retour aux artistes</button>
-            
-            <div class="artiste-profile">
-                <!-- Zone d'image qui respecte la vraie dimension Pinterest de la photo -->
-                <div class="artiste-visual">
-                    <img id="art-img" class="artiste-main-img" src="" alt="Visuel Artiste">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 pt-12 pb-20 md:py-24">
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-5 space-y-6">
+                <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 font-medium">Nouvelle Édition — 2026</p>
+                <h1 id="hero-title" class="font-serif text-5xl md:text-6xl leading-[1.1] tracking-tight">
+                    La silhouette <span class="italic">derbies</span>, réinventée.
+                </h1>
+                <p id="hero-text" class="text-neutral-600 text-base leading-relaxed max-w-md">
+                    Conçues en daim velours déperlant avec col en cuir lisse et semelle crantée épaisse. Quatre teintes exclusives, pensées pour durer.
+                </p>
+                <div class="pt-4">
+                    <a href="#collection" class="inline-block bg-brand-dark text-white px-8 py-4 text-sm uppercase tracking-widest hover:bg-neutral-800 transition-colors">
+                        Découvrir les 4 coloris
+                    </a>
                 </div>
-                <div class="artiste-info">
-                    <h2 id="art-name">Nom de l'artiste</h2>
-                    <span id="art-tag" class="card-tag" style="margin-top:0; margin-bottom:20px;">Tag</span>
-                    <p id="art-bio">Biographie de l'artiste.</p>
+            </div>
+            <div class="md:col-span-7">
+                <div class="overflow-hidden bg-brand-stone aspect-[4/3]">
+                    <img id="hero-image" src="IMG_0318.png" alt="Les quatre coloris de la bottine Gratitude" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- ================= PAGE NEWSLETTER ================= -->
-        <div id="page-newsletter" class="page-section">
-            <button class="btn-back" onclick="navigateTo('home')">← Retour à l'accueil</button>
-            
-            <div class="newsletter-box">
-                <h2>Restez inspiré(e)</h2>
-                <p>Inscrivez-vous à la newsletter de <strong>NC.</strong> pour recevoir chaque semaine le portrait de nouveaux artistes et nos inspirations design préférées.</p>
-                
-                <form class="newsletter-form" onsubmit="alert('Merci pour votre inscription ! (Simulation)'); return false;">
-                    <input type="email" placeholder="Votre adresse e-mail" required>
-                    <button type="submit">Rejoindre le club</button>
-                </form>
+    <!-- Collection / 4 Coloris -->
+    <section id="collection" class="bg-white py-24 border-y border-brand-stone">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-neutral-500 font-medium mb-2">La Gamme</p>
+                    <h2 class="font-serif text-4xl">Quatre éditions à la vente</h2>
+                </div>
+                <p class="text-sm text-neutral-500 max-w-xs">Sélectionnez votre pointure habituelle puis ajoutez le modèle de votre choix au panier.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8" id="products-grid">
+                <!-- Généré dynamiquement par JavaScript -->
             </div>
         </div>
+    </section>
 
-    </div>
+    <!-- Livraison -->
+    <section class="max-w-7xl mx-auto px-6 py-24">
+        <div class="grid md:grid-cols-3 gap-12 border-t border-brand-stone pt-12">
+            <div>
+                <h3 class="font-serif text-xl mb-3">Daim velours premium</h3>
+                <p class="text-sm text-neutral-600 leading-relaxed">Peausseries sélectionnées pour leur toucher dense, traitées pour résister à la pluie fine et aux frottements quotidiens.</p>
+            </div>
+            <div>
+                <h3 class="font-serif text-xl mb-3">Semelle crantée & confort</h3>
+                <p class="text-sm text-neutral-600 leading-relaxed">Semelle extérieure en gomme haute densité offrant une adhérence optimale et un amorti léger tout au long de la journée.</p>
+            </div>
+            <div id="livraison">
+                <h3 class="font-serif text-xl mb-3">Livraison & Retours</h3>
+                <p class="text-sm text-neutral-600 leading-relaxed">Expédition sous 24/48h offerte en France métropolitaine. Échange de pointure et retours gratuits sous 30 jours.</p>
+            </div>
+        </div>
+    </section>
 
-    <!-- SCRIPT DE NAVIGATION ET BASE DE DONNÉES LOCALES -->
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-neutral-400 py-14">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+            <div class="font-serif text-xl text-white tracking-tight">GRATITUDE<span class="font-light italic">.</span></div>
+            <p>© 2026 Gratitude. Tous droits réservés.</p>
+            <div class="flex space-x-6">
+                <a id="footer-email" href="mailto:contact@votre-boutique.fr" class="hover:text-white transition-colors">Contact</a>
+                <a href="#" class="hover:text-white transition-colors">CGV</a>
+                <a href="#" class="hover:text-white transition-colors">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Panier Latéral (Drawer) -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-brand-stone flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Votre panier</h3>
+            <button onclick="toggleCart()" class="text-sm uppercase tracking-wider text-neutral-500 hover:text-brand-dark">Fermer</button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <p class="text-sm text-neutral-500 text-center py-12">Votre panier est vide.</p>
+        </div>
+
+        <div class="p-6 border-t border-brand-stone bg-brand-cream space-y-4">
+            <div class="flex justify-between text-base font-medium">
+                <span>Sous-total</span>
+                <span id="cart-total">0,00 €</span>
+            </div>
+            <p class="text-xs text-neutral-500">Frais de livraison offerts en France métropolitaine.</p>
+            <button onclick="checkout()" class="w-full bg-brand-dark text-white py-4 text-sm uppercase tracking-widest hover:bg-neutral-800 transition-colors">
+                Finaliser la commande
+            </button>
+        </div>
+    </aside>
+
     <script>
-        const artistesData = {};
-        const listeTagsActifs = new Set();
-
-        function navigateTo(pageId) {
-            document.querySelectorAll('.page-section').forEach(section => {
-                section.style.display = 'none';
-            });
-            document.getElementById('page-' + pageId).style.display = 'block';
-            window.scrollTo(0,0);
-        }
-
-        function openArtiste(id) {
-            const data = artistesData[id];
-            if(!data) return;
-
-            document.getElementById('art-name').innerText = data.name;
-            document.getElementById('art-tag').innerText = data.tag;
-            document.getElementById('art-bio').innerText = data.bio;
-
-            const artImg = document.getElementById('art-img');
-            artImg.style.display = "block";
-            artImg.src = data.image;
-
-            navigateTo('artiste');
-        }
-
-        function filtrerParCategorie(tagSelectionne) {
-            navigateTo('home');
-            const titreIntro = document.getElementById('intro-titre');
-            const texteIntro = document.getElementById('intro-texte');
-
-            if (tagSelectionne === '') {
-                titreIntro.innerText = "DISCOVER.";
-            } else {
-                titreIntro.innerText = tagSelectionne.toUpperCase() + (tagSelectionne.endsWith('.') ? '' : '.');
+        const fallbackProducts = [
+            {
+                id: 'violet',
+                name: 'L’Originale — Violet',
+                colorName: 'Violet Profond',
+                hex: '#6E1E56',
+                price: 165,
+                image: 'IMG_0326.png',
+                position: 'object-center',
+                desc: 'Daim violet intense, surpiqûres contrastées noires.'
+            },
+            {
+                id: 'kaki',
+                name: 'L’Originale — Kaki',
+                colorName: 'Olive / Kaki',
+                hex: '#7A7359',
+                price: 165,
+                image: 'IMG_0334.png',
+                position: 'object-center',
+                desc: 'Daim olive doux, allure utilitaire et raffinée.'
+            },
+            {
+                id: 'marron',
+                name: 'L’Originale — Marron',
+                colorName: 'Marron / Cuir',
+                hex: '#5A1D21',
+                price: 165,
+                image: 'IMG_0333.png',
+                position: 'object-center',
+                desc: 'Édition chaleureuse en daim marron profond.'
+            },
+            {
+                id: 'noir',
+                name: 'L’Originale — Noir',
+                colorName: 'Noir Absolu',
+                hex: '#181818',
+                price: 165,
+                image: 'IMG_0329.png',
+                position: 'object-center',
+                desc: 'Monochrome intemporel, cuir lisse et daim noir.'
             }
-            
-            texteIntro.innerText = "";
+        ];
 
-            document.querySelectorAll('#liste-artistes .card').forEach(card => {
-                const tagCard = card.getAttribute('data-tag');
-                if (tagSelectionne === '' || tagCard === tagSelectionne) {
-                    card.style.display = 'inline-block';
-                } else {
-                    card.style.display = 'none';
+        const sizes = [38, 39, 40, 41, 42, 43, 44, 45];
+        let products = [...fallbackProducts];
+        let siteSettings = {
+            heroTitle: 'La silhouette derbies, réinventée.',
+            heroText: 'Conçues en daim velours déperlant avec col en cuir lisse et semelle crantée épaisse. Quatre teintes exclusives, pensées pour durer.',
+            heroImage: 'IMG_0318.png',
+            orderEmail: 'contact@votre-boutique.fr'
+        };
+        let cart = [];
+
+        const grid = document.getElementById('products-grid');
+
+        function normalizeMediaPath(path) {
+            if (!path) return 'IMG_0318.png';
+            if (path.startsWith('http') || path.startsWith('/')) return path;
+            return path.replace(/^\.\//, '');
+        }
+
+        function applySiteSettings() {
+            const heroTitle = document.getElementById('hero-title');
+            const heroText = document.getElementById('hero-text');
+            const heroImg = document.getElementById('hero-image');
+            const footerEmail = document.getElementById('footer-email');
+
+            if (heroTitle && siteSettings.heroTitle) {
+                heroTitle.textContent = siteSettings.heroTitle;
+            }
+            if (heroText && siteSettings.heroText) {
+                heroText.textContent = siteSettings.heroText;
+            }
+            if (heroImg && siteSettings.heroImage) {
+                heroImg.src = normalizeMediaPath(siteSettings.heroImage);
+            }
+            if (footerEmail && siteSettings.orderEmail) {
+                footerEmail.href = `mailto:${siteSettings.orderEmail}`;
+            }
+        }
+
+        function renderProducts() {
+            grid.innerHTML = products.map(p => `
+                <article class="group flex flex-col">
+                    <div class="relative overflow-hidden bg-brand-stone aspect-[4/5] mb-4">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover ${p.position} group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 w-4 h-4 rounded-full border border-white/60 shadow-sm" style="background-color: ${p.hex}" title="${p.colorName}"></span>
+                    </div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-serif text-lg">${p.name}</h3>
+                        <span class="font-medium text-sm">${p.price} €</span>
+                    </div>
+                    <p class="text-xs text-neutral-500 mb-4 flex-1">${p.desc}</p>
+                    
+                    <div class="space-y-3 mt-auto">
+                        <div>
+                            <label for="size-${p.id}" class="sr-only">Pointure</label>
+                            <select id="size-${p.id}" class="w-full border border-brand-stone bg-brand-cream px-3 py-2.5 text-sm focus:outline-none focus:border-brand-dark">
+                                ${sizes.map(s => `<option value="${s}" ${s === 42 ? 'selected' : ''}>Pointure EU ${s}</option>`).join('')}
+                            </select>
+                        </div>
+                        <button onclick="addToCart('${p.id}')" class="w-full border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white py-3 text-xs uppercase tracking-widest font-medium transition-colors">
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        async function initStore() {
+            try {
+                const [siteRes, prodRes] = await Promise.all([
+                    fetch('./data/site.json', { cache: 'no-store' }),
+                    fetch('./data/products.json', { cache: 'no-store' })
+                ]);
+
+                if (siteRes.ok) {
+                    const loadedSite = await siteRes.json();
+                    siteSettings = { ...siteSettings, ...loadedSite };
                 }
-            });
-        }
-    </script>
 
-     <!-- SCRIPT D'AFFICHAGE ET CHARGEMENT DYNAMIQUE GITHUB -->
-    <script>
-    async function chargerArtistes() {
-      const container = document.getElementById('liste-artistes');
-      const menuCategories = document.getElementById('menu-categories');
-      if (!container) return;
-
-      try {
-        const response = await fetch('https://api.github.com/repos/ncaplace/NCSHARE/contents/_artistes');
-        if (!response.ok) return;
-        const fichiers = await response.json();
-
-        for (const fichier of fichiers) {
-          if (fichier.name.endsWith('.md')) {
-            const resContenu = await fetch(fichier.download_url);
-            const texte = await resContenu.text();
-
-            // Parsing des champs YAML
-            const titre = texte.match(/title:\s*"(.*)"/) || texte.match(/title:\s*(.*)/);
-            const tag = texte.match(/tag:\s*"(.*)"/) || texte.match(/tag:\s*(.*)/);
-            const image = texte.match(/image_principale:\s*"(.*)"/) || texte.match(/image_principale:\s*(.*)/);
-            
-            // Récupération de l'option de redirection et du lien
-            const isRedirection = texte.match(/redirection_externe:\s*(true|false)/i);
-            const lienExt = texte.match(/lien_externe:\s*"(.*)"/) || texte.match(/lien_externe:\s*(.*)/);
-            
-            const parties = texte.split('---');
-            const biographie = parties.length > 2 ? parties[2].trim() : '';
-
-            if (titre && image) {
-              let imageSrc = image[1].trim();
-              if (imageSrc.startsWith('/')) {
-                imageSrc = imageSrc.substring(1);
-              }
-
-              const cleanTag = tag ? tag[1].trim() : 'Non classé';
-              const artistId = titre[1].trim().toLowerCase().replace(/[^a-z0-9]/g, '-');
-              
-              const redirectionActive = isRedirection && isRedirection[1].toLowerCase() === 'true';
-              const urlRedirection = lienExt ? lienExt[1].trim() : '#';
-
-              // Sauvegarde locale
-              artistesData[artistId] = {
-                  name: titre[1].trim(),
-                  tag: cleanTag,
-                  bio: biographie,
-                  image: imageSrc
-              };
-
-              if(cleanTag) {
-                  listeTagsActifs.add(cleanTag);
-              }
-
-              const safeTag = cleanTag.replace(/"/g, '&quot;').replace(/'/g, "\\'");
-
-              // Construction de l'action au clic : Redirection externe OU Ouverture interne
-              let clickAction = `onclick="openArtiste('${artistId}')"`;
-              if (redirectionActive && urlRedirection !== '#') {
-                  clickAction = `onclick="window.open('${urlRedirection}', '_blank')"`;
-              }
-
-              const artisteHtml = `
-                <div class="card" ${clickAction} data-tag="${safeTag}">
-                  <img src="${imageSrc}" class="card-img-pinterest" alt="${titre[1].trim()}" />
-                  <div class="card-content">
-                    <h3>${titre[1].trim()}</h3>
-                    <p>${biographie ? biographie.substring(0, 100) + (biographie.length > 100 ? '...' : '') : ''}</p>
-                    <span class="card-tag">${cleanTag}</span>
-                  </div>
-                </div>
-              `;
-              container.insertAdjacentHTML('beforeend', artisteHtml);
+                if (prodRes.ok) {
+                    const loadedProducts = await prodRes.json();
+                    if (Array.isArray(loadedProducts.items) && loadedProducts.items.length > 0) {
+                        products = loadedProducts.items.map(p => ({
+                            ...p,
+                            image: normalizeMediaPath(p.image),
+                            position: p.position || 'object-center'
+                        }));
+                    }
+                }
+            } catch (e) {
+                console.warn('Chargement JSON impossible, utilisation des valeurs par défaut.', e);
             }
-          }
+
+            applySiteSettings();
+            renderProducts();
         }
 
-        // Génération dynamique des filtres du menu
-        if(menuCategories) {
-            menuCategories.innerHTML = `<a onclick="filtrerParCategorie('')">TOUT AFFICHER.</a>`;
-            const tagsTries = Array.from(listeTagsActifs).sort();
-            tagsTries.forEach(tag => {
-                const tagEchappe = tag.replace(/'/g, "\\'");
-                const lienHtml = `<a onclick="filtrerParCategorie('${tagEchappe}')">${tag.toUpperCase()}.</a>`;
-                menuCategories.insertAdjacentHTML('beforeend', lienHtml);
-            });
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = !drawer.classList.contains('translate-x-full');
+            if (isOpen) {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            }
         }
 
-      } catch (error) {
-        console.error("Erreur lors du chargement des artistes :", error);
-      }
-    }
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const size = document.getElementById(`size-${productId}`).value;
+            const existing = cart.find(item => item.id === productId && item.size === size);
 
-    document.addEventListener('DOMContentLoaded', chargerArtistes);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, size, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            countEl.textContent = totalQty;
+            totalEl.textContent = `${totalPrice.toFixed(2).replace('.', ',')} €`;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `<p class="text-sm text-neutral-500 text-center py-12">Votre panier est vide.</p>`;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-4 border-b border-brand-stone pb-4">
+                    <div class="w-16 h-20 bg-brand-stone overflow-hidden shrink-0">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${item.position}">
+                    </div>
+                    <div class="flex-1 text-sm">
+                        <div class="flex justify-between">
+                            <h4 class="font-medium">${item.name}</h4>
+                            <button onclick="removeFromCart(${idx})" class="text-xs text-neutral-400 hover:text-red-600">Retirer</button>
+                        </div>
+                        <p class="text-neutral-500 text-xs mt-1">Pointure : EU ${item.size} · Qté : ${item.qty}</p>
+                        <p class="font-medium mt-2">${item.price * item.qty} €</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            const summary = cart.map(i => `- ${i.name} (Pointure ${i.size}) x${i.qty}`).join('%0D%0A');
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const recipient = siteSettings.orderEmail || 'contact@votre-boutique.fr';
+            window.location.href = `mailto:${recipient}?subject=Nouvelle commande Gratitude&body=Bonjour,%0D%0AJe souhaite commander :%0D%0A${summary}%0D%0A%0D%0ATotal : ${total} €`;
+        }
+
+        initStore();
     </script>
-    
 </body>
 </html>
